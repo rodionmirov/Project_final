@@ -1,0 +1,6 @@
+requests>=2.31
+clickhouse-connect>=0.7
+python-dotenv>=1.0
+PyYAML>=6.0
+dbt-clickhous>=1.12.8
+streamlit>=1.40
