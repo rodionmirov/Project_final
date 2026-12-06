@@ -35,6 +35,21 @@ with unioned as (
         ingested_at
     from {{ ref('stg_hn_items') }}
 
+    union all
+
+    select
+        'rss'                              as source,
+        topic,
+        url,
+        title,
+        domain(url)                        as domain,
+        published_at,
+        toDate(published_at)               as published_date,
+        cast(null as Nullable(Int32))      as points,
+        cast(null as Nullable(Int32))      as comments,
+        ingested_at
+    from {{ ref('stg_rss_items') }}
+
 ),
 
 ranked as (
