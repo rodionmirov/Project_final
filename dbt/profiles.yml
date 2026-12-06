@@ -1,0 +1,14 @@
+news_pulse:
+  target: dev
+  outputs:
+    dev:
+      type: clickhouse
+      schema: staging
+      host: localhost
+      port: 8123
+      user: news
+      password: "{{ env_var('CLICKHOUSE_PASSWORD', 'news_local') }}"
+      secure: false
+      threads: 4
+      custom_settings:
+        allow_suspicious_low_cardinality_types: 1

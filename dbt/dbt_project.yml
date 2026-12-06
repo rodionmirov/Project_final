@@ -1,0 +1,19 @@
+name: 'news_pulse'
+version: '1.0.0'
+config-version: 2
+
+profile: 'news_pulse'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+models:
+  news_pulse:
+    staging:
+      +materialized: view
+    core:
+      +materialized: table
+      +schema: core
+    mart:
+      +materialized: table
+      +schema: mart
