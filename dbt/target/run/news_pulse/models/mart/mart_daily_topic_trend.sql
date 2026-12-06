@@ -9,7 +9,7 @@
         
   
 
-  insert into `mart`.`mart_daily_topic_trend`
+  insert into `mart`.`mart_daily_topic_trend__dbt_backup`
         ("published_date", "topic", "articles", "unique_urls", "avg_points", "total_comments")
 
 select

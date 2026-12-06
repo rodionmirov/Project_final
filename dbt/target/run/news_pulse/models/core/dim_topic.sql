@@ -9,7 +9,7 @@
         
   
 
-  insert into `core`.`dim_topic`
+  insert into `core`.`dim_topic__dbt_backup`
         ("topic_key", "topic_name")
 
 with topics as (

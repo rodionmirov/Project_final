@@ -2,7 +2,7 @@
 PY := .venv/bin/python
 DBT := .venv/bin/dbt
 
-.PHONY: help up down ingest transform pipeline dashboard test clean
+.PHONY: help up init-db down ingest transform pipeline dashboard test clean
 
 help:  ## Список команд
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -10,11 +10,15 @@ help:  ## Список команд
 up:  ## Поднять ClickHouse
 	docker compose up -d
 
+init-db:  ## Создать raw-таблицы на существующем volume
+	for f in docker/init/*.sql; do docker compose exec -T clickhouse clickhouse-client --user news --password news_local --multiquery < $$f; done
+
 down:  ## Остановить сервисы
 	docker compose down
 
-ingest:  ## Собрать данные из HN и GDELT
+ingest:  ## Собрать данные из HN, RSS и GDELT
 	$(PY) ingestion/extract_hn.py
+	$(PY) ingestion/extract_rss.py
 	-$(PY) ingestion/extract_gdelt.py
 
 transform:  ## Пересобрать модели dbt

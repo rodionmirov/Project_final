@@ -9,7 +9,7 @@
         
   
 
-  insert into `core`.`fct_article`
+  insert into `core`.`fct_article__dbt_backup`
         ("article_key", "topic_key", "source", "topic", "title", "url", "domain", "points", "comments", "published_at", "published_date", "ingested_at")
 
 with unioned as (
